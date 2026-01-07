@@ -1,0 +1,48 @@
+@startuml
+
+
+skinparam linetype ortho
+
+
+entity "Student" as s {
+  *id : number <<generated>>
+  *first_name : text
+  last_name : text
+  email : text
+  phone_number : text
+  --
+  *group_id : number <<FK>>
+}
+
+entity "Group" as g {
+  *id : number <<generated>>
+  *name : text
+  --
+  *faculty_id : number <<FK>>
+}
+
+entity "Faculty" as f {
+  *id : number <<generated>>
+  *name : text
+}
+
+entity "Schedule" as sc {
+  *id : number <<generated>>
+  subject_name : text
+  day_of_week : number
+  time_start : number
+  time_end : number
+  --
+  faculty_id : number <<FK>>
+  group_id : number <<FK>>
+}
+
+
+s }|-d-|| g
+g }|-d-|| f
+
+g ||-r-|{ sc
+f ||-r-|{ sc
+
+
+@enduml
