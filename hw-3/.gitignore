@@ -1,0 +1,9 @@
+.idea/
+*.svg
+*.zip
+bin/
+/bin
+.env
+vendor/
+cmd/tmp/
+build/
